@@ -13,6 +13,16 @@ const trainingData = [
     { text: "the seating is comfortable", label: "Positive" },
 
     // Negative feedback
+{ text: "the waiter was very slow", label: "Negative" },
+{ text: "we waited too long for our order", label: "Negative" },
+{ text: "the staff took forever to serve us", label: "Negative" },
+{ text: "the service was disappointing", label: "Negative" },
+{ text: "the food arrived late", label: "Negative" },
+{ text: "the order took too much time", label: "Negative" },
+{ text: "the waiter ignored our table", label: "Negative" },
+{ text: "the staff was careless", label: "Negative" },
+{ text: "the food was served cold", label: "Negative" },
+{ text: "the waiting time was frustrating", label: "Negative" },
     { text: "food is terrible and awful", label: "Negative" },
     { text: "momo is cold and tasteless", label: "Negative" },
     { text: "service is slow and poor", label: "Negative" },
