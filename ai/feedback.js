@@ -113,7 +113,9 @@ function predictSentiment(text) {
 const positiveWords = [
     "delicious", "tasty", "amazing", "excellent",
     "wonderful", "fresh", "great", "friendly",
-    "helpful", "affordable", "enjoyed"
+    "helpful", "affordable", "enjoyed""superb", "outstanding", "fantastic", "awesome",
+"perfect", "brilliant", "satisfying", "delightful",
+"yummy", "love", "excellent"
 ];
 
 const negativeWords = [
