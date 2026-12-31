@@ -1,34 +1,45 @@
-// Training data for the Naive Bayes model
+// Training dataset
 const trainingData = [
-    { text: "The food is delicious and tasty", label: "Positive" },
-    { text: "I love the fresh momo", label: "Positive" },
-    { text: "Excellent food and great service", label: "Positive" },
-    { text: "The coffee is amazing", label: "Positive" },
-    { text: "The staff is friendly and helpful", label: "Positive" },
-    { text: "The food is wonderful", label: "Positive" },
-    { text: "Very good quality and nice taste", label: "Positive" },
-    { text: "I enjoyed my lunch", label: "Positive" },
+    // Positive feedback
+    { text: "food is delicious tasty amazing wonderful", label: "Positive" },
+    { text: "momo is fresh and excellent", label: "Positive" },
+    { text: "service is fast and friendly", label: "Positive" },
+    { text: "staff is helpful and polite", label: "Positive" },
+    { text: "price is reasonable and affordable", label: "Positive" },
+    { text: "coffee tastes great", label: "Positive" },
+    { text: "the quality is excellent", label: "Positive" },
+    { text: "I enjoyed the meal", label: "Positive" },
+    { text: "the portion is generous", label: "Positive" },
+    { text: "the seating is comfortable", label: "Positive" },
 
-    { text: "The food is terrible", label: "Negative" },
-    { text: "The service is very slow", label: "Negative" },
-    { text: "The momo was cold and bad", label: "Negative" },
-    { text: "I hate the food quality", label: "Negative" },
-    { text: "The staff was unfriendly", label: "Negative" },
-    { text: "Very poor service", label: "Negative" },
-    { text: "The food was awful", label: "Negative" },
-    { text: "Too expensive and disappointing", label: "Negative" },
+    // Negative feedback
+    { text: "food is terrible and awful", label: "Negative" },
+    { text: "momo is cold and tasteless", label: "Negative" },
+    { text: "service is slow and poor", label: "Negative" },
+    { text: "staff is rude and unfriendly", label: "Negative" },
+    { text: "price is expensive and unreasonable", label: "Negative" },
+    { text: "coffee tastes bad", label: "Negative" },
+    { text: "food quality is poor", label: "Negative" },
+    { text: "I hated the meal", label: "Negative" },
+    { text: "the portion is too small", label: "Negative" },
+    { text: "the seating is uncomfortable", label: "Negative" },
+    { text: "the waiter took forever to serve us", label: "Negative" },
+    { text: "waiting time is too long", label: "Negative" },
+    { text: "there is a hair in my food", label: "Negative" },
+    { text: "the canteen is dirty", label: "Negative" },
 
-    { text: "The canteen is inside the college", label: "Neutral" },
+    // Neutral feedback
+    { text: "the canteen is inside the college", label: "Neutral" },
     { text: "I ordered two plates of momo", label: "Neutral" },
-    { text: "The menu has many food items", label: "Neutral" },
-    { text: "The canteen opens in the morning", label: "Neutral" },
+    { text: "the menu has many food items", label: "Neutral" },
+    { text: "the canteen opens in the morning", label: "Neutral" },
     { text: "I bought a cup of coffee", label: "Neutral" },
-    { text: "The food costs one hundred rupees", label: "Neutral" },
-    { text: "There are tables in the canteen", label: "Neutral" },
-    { text: "I visited the canteen today", label: "Neutral" }
+    { text: "there are tables in the canteen", label: "Neutral" },
+    { text: "I visited the canteen today", label: "Neutral" },
+    { text: "the food costs one hundred rupees", label: "Neutral" }
 ];
 
-// Convert sentences into words
+// Convert text into words
 function tokenize(text) {
     return text.toLowerCase()
         .replace(/[^a-z\s]/g, "")
@@ -36,7 +47,7 @@ function tokenize(text) {
         .filter(word => word.length > 0);
 }
 
-// Train the Naive Bayes model
+// Train Naive Bayes model
 function trainModel(data) {
     const model = {
         classes: {},
@@ -59,10 +70,8 @@ function trainModel(data) {
 
         words.forEach(word => {
             model.vocabulary.add(word);
-
             currentClass.wordCounts[word] =
                 (currentClass.wordCounts[word] || 0) + 1;
-
             currentClass.totalWords++;
         });
     });
@@ -70,15 +79,14 @@ function trainModel(data) {
     return model;
 }
 
-// Train the model using labelled examples
 const trainedModel = trainModel(trainingData);
 
-// Predict the sentiment of new feedback
-function analyzeFeedback(feedback) {
-    const words = tokenize(feedback);
+// Predict sentiment using Naive Bayes
+function predictSentiment(text) {
+    const words = tokenize(text);
 
     if (words.length === 0) {
-        return "Please enter valid feedback.";
+        return "Neutral";
     }
 
     const labels = Object.keys(trainedModel.classes);
@@ -98,8 +106,7 @@ function analyzeFeedback(feedback) {
         words.forEach(word => {
             const count = currentClass.wordCounts[word] || 0;
 
-            const probability =
-                (count + 1) /
+            const probability = (count + 1) /
                 (currentClass.totalWords + vocabularySize);
 
             score += Math.log(probability);
@@ -114,5 +121,27 @@ function analyzeFeedback(feedback) {
     return bestLabel;
 }
 
-// Make the function available to the website
+// Analyze complete customer feedback
+function analyzeFeedback(feedback) {
+    const parts = feedback
+        .toLowerCase()
+        .split(/\b(?:but|however|although|yet)\b|[.!?;]/)
+        .map(part => part.trim())
+        .filter(part => part.length > 0);
+
+    const results = parts.map(predictSentiment);
+
+    const hasPositive = results.includes("Positive");
+    const hasNegative = results.includes("Negative");
+
+    if (hasPositive && hasNegative) {
+        return "Mixed";
+    }
+
+    if (hasPositive) return "Positive";
+    if (hasNegative) return "Negative";
+
+    return "Neutral";
+}
+
 window.analyzeFeedback = analyzeFeedback;
