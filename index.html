@@ -501,7 +501,7 @@ function analyzeAspects(feedback) {
 // 10. ANALYZE BUTTON
 // ========================================
 
-function analyzeStudentFeedback() {
+function analyzeStudentFeedback() {function analyzeStudentFeedback() {
     const feedback = document.getElementById("feedbackText").value.trim();
     const result = document.getElementById("feedbackResult");
 
@@ -510,8 +510,17 @@ function analyzeStudentFeedback() {
         return;
     }
 
-    result.innerText =
-        "AI Result: " + analyzeFeedback(feedback);
+    const overall = analyzeFeedback(feedback);
+    const aspects = analyzeAspects(feedback);
+
+    result.innerText = "Overall Sentiment: " + overall;
+
+    if (aspects.length > 0) {
+        result.innerText += "\nAspect Analysis:\n" + aspects.join("\n");
+    } else {
+        result.innerText += "\nNo specific aspect detected.";
+    }
+}
 }
 
 console.log("Campus Canteen AI loaded successfully!");
