@@ -40,4 +40,15 @@ This helps demonstrate how machine learning can be applied to understand custome
 
 ## Limitations
 
-The feedback analyzer uses a limited training dataset and predefined sentiment vocabulary. Therefore, it may not correctly understand every sentence or
+The feedback analyzer uses a limited training dataset and predefined sentiment vocabulary. Therefore, it may not correctly understand every sentence or complex customer opinion.
+## Project Screenshots
+
+### Food Menu and Shopping Cart
+![Campus Canteen Menu](canteen-menu.webp)
+
+### AI Feedback Analyzer
+![AI Feedback Analyzer](ai-feedback-analyzer.webp)
+
+## Live Website
+
+[Visit Campus Canteen](https://bhetwaljack-code.github.io/campus-canteen-system/)
