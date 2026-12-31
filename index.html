@@ -2,92 +2,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campus Canteen Management System</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Canteen Management System</title>
 
-    <style>
-        * { box-sizing: border-box; }
+<style>
+* { box-sizing: border-box; }
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f7f5;
-            color: #333;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7f5;
+    color: #333;
+}
 
-        header {
-            background: #173b35;
-            color: white;
-            text-align: center;
-            padding: 35px 15px;
-        }
+header {
+    background: #173b35;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
 
-        header h1 { margin-bottom: 10px; }
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 25px;
+}
 
-        .container {
-            max-width: 1000px;
-            margin: auto;
-            padding: 25px;
-        }
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
 
-        .menu {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-        }
+.food-card, .cart, .feedback {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #ddd;
+}
 
-        .food-card, .cart, .feedback {
-            background: white;
-            padding: 22px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px #ddd;
-        }
+.food-card { text-align: center; }
 
-        .food-card { text-align: center; }
+.price {
+    font-weight: bold;
+    color: #173b35;
+}
 
-        .price {
-            font-weight: bold;
-            color: #173b35;
-        }
+button {
+    background: #173b35;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
 
-        button {
-            background: #173b35;
-            color: white;
-            border: none;
-            padding: 11px 18px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
+button:hover { background: #286b5c; }
 
-        button:hover { background: #286b5c; }
+.cart, .feedback { margin-top: 30px; }
 
-        .cart, .feedback { margin-top: 30px; }
+#cart-items {
+    margin: 15px 0;
+    line-height: 2;
+}
 
-        #cart-items {
-            margin: 15px 0;
-            line-height: 2;
-        }
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+}
 
-        textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-family: Arial, sans-serif;
-        }
+#feedbackResult {
+    margin-top: 15px;
+    color: #173b35;
+}
 
-        #feedbackResult {
-            margin-top: 15px;
-            color: #173b35;
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            color: #666;
-        }
-    </style>
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+</style>
 </head>
 
 <body>
@@ -99,63 +97,62 @@
 
 <main class="container">
 
-    <h2>Our Food Menu</h2>
+<h2>Our Food Menu</h2>
 
-    <section class="menu">
+<section class="menu">
 
-        <div class="food-card">
-            <h3>Veg Momo</h3>
-            <p>Fresh steamed vegetable momo.</p>
-            <p class="price">Rs. 100</p>
-            <button onclick="addToCart('Veg Momo', 100)">Add to Cart</button>
-        </div>
+    <div class="food-card">
+        <h3>Veg Momo</h3>
+        <p>Fresh steamed vegetable momo.</p>
+        <p class="price">Rs. 100</p>
+        <button onclick="addToCart('Veg Momo',100)">Add to Cart</button>
+    </div>
 
-        <div class="food-card">
-            <h3>Chicken Momo</h3>
-            <p>Delicious chicken-filled momo.</p>
-            <p class="price">Rs. 150</p>
-            <button onclick="addToCart('Chicken Momo', 150)">Add to Cart</button>
-        </div>
+    <div class="food-card">
+        <h3>Chicken Momo</h3>
+        <p>Delicious chicken-filled momo.</p>
+        <p class="price">Rs. 150</p>
+        <button onclick="addToCart('Chicken Momo',150)">Add to Cart</button>
+    </div>
 
-        <div class="food-card">
-            <h3>Veg Chowmein</h3>
-            <p>Freshly prepared vegetable noodles.</p>
-            <p class="price">Rs. 120</p>
-            <button onclick="addToCart('Veg Chowmein', 120)">Add to Cart</button>
-        </div>
+    <div class="food-card">
+        <h3>Veg Chowmein</h3>
+        <p>Freshly prepared vegetable noodles.</p>
+        <p class="price">Rs. 120</p>
+        <button onclick="addToCart('Veg Chowmein',120)">Add to Cart</button>
+    </div>
 
-        <div class="food-card">
-            <h3>Cold Coffee</h3>
-            <p>Refreshing chilled coffee.</p>
-            <p class="price">Rs. 100</p>
-            <button onclick="addToCart('Cold Coffee', 100)">Add to Cart</button>
-        </div>
+    <div class="food-card">
+        <h3>Cold Coffee</h3>
+        <p>Refreshing chilled coffee.</p>
+        <p class="price">Rs. 100</p>
+        <button onclick="addToCart('Cold Coffee',100)">Add to Cart</button>
+    </div>
 
-    </section>
+</section>
 
-    <section class="cart">
-        <h2>My Shopping Cart</h2>
-        <div id="cart-items">Your cart is empty.</div>
-        <h3>Total: Rs. <span id="total">0</span></h3>
-    </section>
+<section class="cart">
+    <h2>My Shopping Cart</h2>
+    <div id="cart-items">Your cart is empty.</div>
+    <h3>Total: Rs. <span id="total">0</span></h3>
+</section>
 
-    <section class="feedback">
-        <h2>AI Feedback Analyzer</h2>
-        <p>Share your experience with our canteen!</p>
+<section class="feedback">
+    <h2>AI Feedback Analyzer</h2>
+    <p>Share your experience with our canteen!</p>
 
-        <textarea
-            id="feedbackText"
-            placeholder="Write your feedback here..."
-            rows="4"></textarea>
+    <textarea id="feedbackText"
+        placeholder="Write your feedback here..."
+        rows="4"></textarea>
 
-        <br><br>
+    <br><br>
 
-        <button onclick="analyzeStudentFeedback()">
-            Analyze Feedback
-        </button>
+    <button onclick="analyzeStudentFeedback()">
+        Analyze Feedback
+    </button>
 
-        <h3 id="feedbackResult"></h3>
-    </section>
+    <h3 id="feedbackResult"></h3>
+</section>
 
 </main>
 
@@ -163,42 +160,315 @@
     <p>Campus Canteen Management System | Student Project</p>
 </footer>
 
-<script src="ai/feedback.js?v=3"></script>
-
 <script>
-    let total = 0;
 
-    function addToCart(item, price) {
-        const cart = document.getElementById("cart-items");
+// ========================================
+// 1. SHOPPING CART
+// ========================================
 
-        if (cart.innerText.trim() === "Your cart is empty.") {
-            cart.innerHTML = "";
-        }
+let total = 0;
 
-        const newItem = document.createElement("p");
-        newItem.innerText = item + " - Rs. " + price;
-        cart.appendChild(newItem);
+function addToCart(item, price) {
+    const cart = document.getElementById("cart-items");
 
-        total += price;
-        document.getElementById("total").innerText = total;
+    if (cart.innerText.trim() === "Your cart is empty.") {
+        cart.innerHTML = "";
     }
 
-    function analyzeStudentFeedback() {
-        const feedback = document.getElementById("feedbackText").value.trim();
-        const result = document.getElementById("feedbackResult");
+    const newItem = document.createElement("p");
+    newItem.innerText = item + " - Rs. " + price;
 
-        if (!feedback) {
-            result.innerText = "Please write feedback first!";
-            return;
+    cart.appendChild(newItem);
+
+    total += price;
+
+    document.getElementById("total").innerText = total;
+}
+
+// ========================================
+// 2. TRAINING DATASET
+// ========================================
+
+const trainingData = [
+    {text:"delicious tasty amazing wonderful excellent fresh superb outstanding fantastic",label:"Positive"},
+    {text:"momo is fresh juicy and yummy",label:"Positive"},
+    {text:"service is fast friendly and helpful",label:"Positive"},
+    {text:"staff is polite kind and cooperative",label:"Positive"},
+    {text:"price is affordable reasonable and cheap",label:"Positive"},
+    {text:"coffee tastes great and fantastic",label:"Positive"},
+    {text:"food quality is outstanding and perfect",label:"Positive"},
+    {text:"I enjoyed the meal very much",label:"Positive"},
+    {text:"portion is generous and satisfying",label:"Positive"},
+    {text:"canteen is clean and hygienic",label:"Positive"},
+    {text:"waiting time is short and quick",label:"Positive"},
+    {text:"the taste is wonderful and brilliant",label:"Positive"},
+
+    {text:"terrible awful horrible disgusting bad food",label:"Negative"},
+    {text:"momo is cold tasteless and stale",label:"Negative"},
+    {text:"service is slow poor and disappointing",label:"Negative"},
+    {text:"staff is rude unfriendly and careless",label:"Negative"},
+    {text:"price is expensive unreasonable and costly",label:"Negative"},
+    {text:"coffee tastes bitter and awful",label:"Negative"},
+    {text:"food quality is poor and horrible",label:"Negative"},
+    {text:"portion is too small",label:"Negative"},
+    {text:"waiter took forever to serve us",label:"Negative"},
+    {text:"waiting time is too long",label:"Negative"},
+    {text:"canteen is dirty and unhygienic",label:"Negative"},
+    {text:"food was overcooked and burnt",label:"Negative"},
+
+    {text:"canteen is inside the college",label:"Neutral"},
+    {text:"I ordered two plates of momo",label:"Neutral"},
+    {text:"menu has many food items",label:"Neutral"},
+    {text:"canteen opens in the morning",label:"Neutral"},
+    {text:"I bought a cup of coffee",label:"Neutral"},
+    {text:"there are tables in the canteen",label:"Neutral"},
+    {text:"the canteen has three workers",label:"Neutral"},
+    {text:"I visited the canteen yesterday",label:"Neutral"}
+];
+
+// ========================================
+// 3. TOKENIZATION
+// ========================================
+
+function tokenize(text) {
+    return text.toLowerCase()
+        .replace(/[^a-z\s]/g," ")
+        .split(/\s+/)
+        .filter(word => word.length > 0);
+}
+
+// ========================================
+// 4. TRAIN NAIVE BAYES
+// ========================================
+
+function trainModel(data) {
+    const model = {
+        classes:{},
+        vocabulary:new Set()
+    };
+
+    data.forEach(item => {
+        const words = tokenize(item.text);
+
+        if (!model.classes[item.label]) {
+            model.classes[item.label] = {
+                documents:0,
+                wordCounts:{},
+                totalWords:0
+            };
         }
 
-        if (typeof window.analyzeFeedback !== "function") {
-            result.innerText = "AI file failed to load. Please refresh.";
-            return;
+        const current = model.classes[item.label];
+        current.documents++;
+
+        words.forEach(word => {
+            model.vocabulary.add(word);
+
+            current.wordCounts[word] =
+                (current.wordCounts[word] || 0) + 1;
+
+            current.totalWords++;
+        });
+    });
+
+    return model;
+}
+
+const trainedModel = trainModel(trainingData);
+
+// ========================================
+// 5. NAIVE BAYES PREDICTION
+// ========================================
+
+function predictNaiveBayes(text) {
+    const words = tokenize(text);
+    const labels = Object.keys(trainedModel.classes);
+    const vocabularySize = trainedModel.vocabulary.size;
+
+    const scores = {};
+
+    labels.forEach(label => {
+        const current = trainedModel.classes[label];
+
+        let score = Math.log(
+            current.documents / trainingData.length
+        );
+
+        words.forEach(word => {
+            const count = current.wordCounts[word] || 0;
+
+            const probability = (count + 1) /
+                (current.totalWords + vocabularySize);
+
+            score += Math.log(probability);
+        });
+
+        scores[label] = score;
+    });
+
+    let bestLabel = labels[0];
+
+    labels.forEach(label => {
+        if (scores[label] > scores[bestLabel]) {
+            bestLabel = label;
+        }
+    });
+
+    return bestLabel;
+}
+
+// ========================================
+// 6. SENTIMENT VOCABULARY
+// ========================================
+
+const positiveWords = new Set(tokenize(`
+good great excellent amazing awesome superb outstanding
+fantastic wonderful brilliant perfect beautiful best
+delicious tasty yummy fresh juicy flavorful flavoursome
+lovely enjoyable satisfying delightful pleasant impressive
+incredible remarkable exceptional marvelous fabulous
+magnificent appealing appetizing affordable cheap reasonable
+fast quick efficient helpful polite kind friendly welcoming
+cooperative professional generous clean hygienic comfortable
+convenient crispy crunchy smooth recommend recommended
+love loved liked enjoy enjoyed happy satisfied pleased
+grateful sweet rich refreshing superb outstanding
+`));
+
+const negativeWords = new Set(tokenize(`
+bad terrible awful horrible worst disgusting gross
+tasteless stale rotten spoiled cold raw burnt overcooked
+undercooked oily greasy bland bitter salty sour
+expensive costly overpriced unreasonable unaffordable slow
+late delayed rude unfriendly careless unhelpful dirty
+unhygienic filthy messy uncomfortable inconvenient poor
+disappointing dissatisfied unhappy frustrating annoying
+unpleasant pathetic useless small tiny insufficient
+inadequate weak flavorless smelly forever lengthy
+crowded noisy broken damaged
+`));
+
+const negationWords = new Set([
+    "not","no","never","neither","nor","isnt",
+    "wasnt","arent","werent","dont","doesnt",
+    "didnt","cant","couldnt","wouldnt","shouldnt"
+]);
+
+// ========================================
+// 7. DETECT SENTIMENT WORDS
+// ========================================
+
+function getOpinion(text) {
+    const words = tokenize(text);
+
+    let positive = 0;
+    let negative = 0;
+
+    words.forEach((word,index) => {
+        let isPositive = positiveWords.has(word);
+        let isNegative = negativeWords.has(word);
+
+        if (!isPositive && !isNegative) return;
+
+        const previous = words.slice(
+            Math.max(0,index-3),index
+        );
+
+        const negated = previous.some(
+            item => negationWords.has(item)
+        );
+
+        if (negated) {
+            const temp = isPositive;
+            isPositive = isNegative;
+            isNegative = temp;
         }
 
-        result.innerText = "AI Result: " + window.analyzeFeedback(feedback);
+        if (isPositive) positive++;
+        if (isNegative) negative++;
+    });
+
+    return {positive,negative};
+}
+
+// ========================================
+// 8. CLASSIFY FEEDBACK
+// ========================================
+
+function classifyPart(text) {
+    const opinion = getOpinion(text);
+
+    if (opinion.positive > opinion.negative) {
+        return "Positive";
     }
+
+    if (opinion.negative > opinion.positive) {
+        return "Negative";
+    }
+
+    if (opinion.positive > 0 && opinion.negative > 0) {
+        return "Mixed";
+    }
+
+    // Naive Bayes handles unfamiliar words
+    return predictNaiveBayes(text);
+}
+
+// ========================================
+// 9. COMPLETE FEEDBACK ANALYSIS
+// ========================================
+
+function analyzeFeedback(feedback) {
+    if (!feedback || !feedback.trim()) {
+        return "Neutral";
+    }
+
+    const parts = feedback.toLowerCase()
+        .split(/\b(?:but|however|although|yet|whereas)\b|[.!?;,]/)
+        .map(part => part.trim())
+        .filter(part => part.length > 0);
+
+    let hasPositive = false;
+    let hasNegative = false;
+
+    parts.forEach(part => {
+        const result = classifyPart(part);
+
+        if (result === "Positive" || result === "Mixed") {
+            hasPositive = true;
+        }
+
+        if (result === "Negative" || result === "Mixed") {
+            hasNegative = true;
+        }
+    });
+
+    if (hasPositive && hasNegative) return "Mixed";
+    if (hasPositive) return "Positive";
+    if (hasNegative) return "Negative";
+
+    return "Neutral";
+}
+
+// ========================================
+// 10. ANALYZE BUTTON
+// ========================================
+
+function analyzeStudentFeedback() {
+    const feedback = document.getElementById("feedbackText").value.trim();
+    const result = document.getElementById("feedbackResult");
+
+    if (!feedback) {
+        result.innerText = "Please write feedback first!";
+        return;
+    }
+
+    result.innerText =
+        "AI Result: " + analyzeFeedback(feedback);
+}
+
+console.log("Campus Canteen AI loaded successfully!");
+
 </script>
 
 </body>
