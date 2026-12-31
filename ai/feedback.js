@@ -1,55 +1,36 @@
-// Training dataset
+// 1. Training dataset
 const trainingData = [
-    // Positive feedback
-    { text: "food is delicious tasty amazing wonderful", label: "Positive" },
+    { text: "delicious tasty amazing wonderful excellent fresh food", label: "Positive" },
     { text: "momo is fresh and excellent", label: "Positive" },
     { text: "service is fast and friendly", label: "Positive" },
     { text: "staff is helpful and polite", label: "Positive" },
     { text: "price is reasonable and affordable", label: "Positive" },
     { text: "coffee tastes great", label: "Positive" },
-    { text: "the quality is excellent", label: "Positive" },
+    { text: "quality is excellent", label: "Positive" },
     { text: "I enjoyed the meal", label: "Positive" },
-    { text: "the portion is generous", label: "Positive" },
-    { text: "the seating is comfortable", label: "Positive" },
+    { text: "portion is generous", label: "Positive" },
 
-    // Negative feedback
-{ text: "the waiter was very slow", label: "Negative" },
-{ text: "we waited too long for our order", label: "Negative" },
-{ text: "the staff took forever to serve us", label: "Negative" },
-{ text: "the service was disappointing", label: "Negative" },
-{ text: "the food arrived late", label: "Negative" },
-{ text: "the order took too much time", label: "Negative" },
-{ text: "the waiter ignored our table", label: "Negative" },
-{ text: "the staff was careless", label: "Negative" },
-{ text: "the food was served cold", label: "Negative" },
-{ text: "the waiting time was frustrating", label: "Negative" },
-    { text: "food is terrible and awful", label: "Negative" },
+    { text: "terrible awful horrible bad food", label: "Negative" },
     { text: "momo is cold and tasteless", label: "Negative" },
     { text: "service is slow and poor", label: "Negative" },
     { text: "staff is rude and unfriendly", label: "Negative" },
     { text: "price is expensive and unreasonable", label: "Negative" },
     { text: "coffee tastes bad", label: "Negative" },
     { text: "food quality is poor", label: "Negative" },
-    { text: "I hated the meal", label: "Negative" },
-    { text: "the portion is too small", label: "Negative" },
-    { text: "the seating is uncomfortable", label: "Negative" },
-    { text: "the waiter took forever to serve us", label: "Negative" },
+    { text: "portion is too small", label: "Negative" },
+    { text: "waiter took forever to serve us", label: "Negative" },
     { text: "waiting time is too long", label: "Negative" },
-    { text: "there is a hair in my food", label: "Negative" },
-    { text: "the canteen is dirty", label: "Negative" },
+    { text: "canteen is dirty", label: "Negative" },
 
-    // Neutral feedback
-    { text: "the canteen is inside the college", label: "Neutral" },
+    { text: "canteen is inside the college", label: "Neutral" },
     { text: "I ordered two plates of momo", label: "Neutral" },
-    { text: "the menu has many food items", label: "Neutral" },
-    { text: "the canteen opens in the morning", label: "Neutral" },
+    { text: "menu has many food items", label: "Neutral" },
+    { text: "canteen opens in the morning", label: "Neutral" },
     { text: "I bought a cup of coffee", label: "Neutral" },
-    { text: "there are tables in the canteen", label: "Neutral" },
-    { text: "I visited the canteen today", label: "Neutral" },
-    { text: "the food costs one hundred rupees", label: "Neutral" }
+    { text: "there are tables in the canteen", label: "Neutral" }
 ];
 
-// Convert text into words
+// 2. Tokenize text
 function tokenize(text) {
     return text.toLowerCase()
         .replace(/[^a-z\s]/g, "")
@@ -57,7 +38,7 @@ function tokenize(text) {
         .filter(word => word.length > 0);
 }
 
-// Train Naive Bayes model
+// 3. Train Naive Bayes
 function trainModel(data) {
     const model = {
         classes: {},
@@ -91,16 +72,13 @@ function trainModel(data) {
 
 const trainedModel = trainModel(trainingData);
 
-// Predict sentiment using Naive Bayes
+// 4. Naive Bayes prediction
 function predictSentiment(text) {
     const words = tokenize(text);
 
-    if (words.length === 0) {
-        return "Neutral";
-    }
+    if (words.length === 0) return "Neutral";
 
     const labels = Object.keys(trainedModel.classes);
-    const totalDocuments = trainingData.length;
     const vocabularySize = trainedModel.vocabulary.size;
 
     let bestLabel = "";
@@ -110,7 +88,7 @@ function predictSentiment(text) {
         const currentClass = trainedModel.classes[label];
 
         let score = Math.log(
-            currentClass.documents / totalDocuments
+            currentClass.documents / trainingData.length
         );
 
         words.forEach(word => {
@@ -131,23 +109,59 @@ function predictSentiment(text) {
     return bestLabel;
 }
 
-// Analyze complete customer feedback
+// 5. Detect clear positive and negative expressions
+const positiveWords = [
+    "delicious", "tasty", "amazing", "excellent",
+    "wonderful", "fresh", "great", "friendly",
+    "helpful", "affordable", "enjoyed"
+];
+
+const negativeWords = [
+    "terrible", "awful", "horrible", "bad",
+    "slow", "poor", "rude", "unfriendly",
+    "expensive", "dirty", "cold", "tasteless",
+    "forever", "disappointing"
+];
+
+function getOpinion(text) {
+    const words = tokenize(text);
+
+    let positive = 0;
+    let negative = 0;
+
+    words.forEach(word => {
+        if (positiveWords.includes(word)) positive++;
+        if (negativeWords.includes(word)) negative++;
+    });
+
+    return { positive, negative };
+}
+
+// 6. Analyze complete feedback
 function analyzeFeedback(feedback) {
-    const parts = feedback
-        .toLowerCase()
+    const parts = feedback.toLowerCase()
         .split(/\b(?:but|however|although|yet)\b|[.!?;]/)
         .map(part => part.trim())
         .filter(part => part.length > 0);
 
-    const results = parts.map(predictSentiment);
+    let hasPositive = false;
+    let hasNegative = false;
 
-    const hasPositive = results.includes("Positive");
-    const hasNegative = results.includes("Negative");
+    parts.forEach(part => {
+        const opinion = getOpinion(part);
+        const prediction = predictSentiment(part);
 
-    if (hasPositive && hasNegative) {
-        return "Mixed";
-    }
+        if (opinion.positive > opinion.negative) {
+            hasPositive = true;
+        } else if (opinion.negative > opinion.positive) {
+            hasNegative = true;
+        } else {
+            if (prediction === "Positive") hasPositive = true;
+            if (prediction === "Negative") hasNegative = true;
+        }
+    });
 
+    if (hasPositive && hasNegative) return "Mixed";
     if (hasPositive) return "Positive";
     if (hasNegative) return "Negative";
 
