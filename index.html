@@ -7,7 +7,9 @@
 <title>Campus Canteen Management System</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -42,7 +44,9 @@ header {
     box-shadow: 0 2px 8px #ddd;
 }
 
-.food-card { text-align: center; }
+.food-card {
+    text-align: center;
+}
 
 .price {
     font-weight: bold;
@@ -58,9 +62,13 @@ button {
     cursor: pointer;
 }
 
-button:hover { background: #286b5c; }
+button:hover {
+    background: #286b5c;
+}
 
-.cart, .feedback { margin-top: 30px; }
+.cart, .feedback {
+    margin-top: 30px;
+}
 
 #cart-items {
     margin: 15px 0;
@@ -78,6 +86,7 @@ textarea {
 #feedbackResult {
     margin-top: 15px;
     color: #173b35;
+    white-space: pre-line;
 }
 
 footer {
@@ -185,6 +194,7 @@ function addToCart(item, price) {
     document.getElementById("total").innerText = total;
 }
 
+
 // ========================================
 // 2. TRAINING DATASET
 // ========================================
@@ -226,6 +236,7 @@ const trainingData = [
     {text:"I visited the canteen yesterday",label:"Neutral"}
 ];
 
+
 // ========================================
 // 3. TOKENIZATION
 // ========================================
@@ -236,6 +247,7 @@ function tokenize(text) {
         .split(/\s+/)
         .filter(word => word.length > 0);
 }
+
 
 // ========================================
 // 4. TRAIN NAIVE BAYES
@@ -275,6 +287,7 @@ function trainModel(data) {
 }
 
 const trainedModel = trainModel(trainingData);
+
 
 // ========================================
 // 5. NAIVE BAYES PREDICTION
@@ -317,6 +330,7 @@ function predictNaiveBayes(text) {
     return bestLabel;
 }
 
+
 // ========================================
 // 6. SENTIMENT VOCABULARY
 // ========================================
@@ -353,6 +367,7 @@ const negationWords = new Set([
     "wasnt","arent","werent","dont","doesnt",
     "didnt","cant","couldnt","wouldnt","shouldnt"
 ]);
+
 
 // ========================================
 // 7. DETECT SENTIMENT WORDS
@@ -391,6 +406,7 @@ function getOpinion(text) {
     return {positive,negative};
 }
 
+
 // ========================================
 // 8. CLASSIFY FEEDBACK
 // ========================================
@@ -413,6 +429,7 @@ function classifyPart(text) {
     // Naive Bayes handles unfamiliar words
     return predictNaiveBayes(text);
 }
+
 
 // ========================================
 // 9. COMPLETE FEEDBACK ANALYSIS
@@ -449,8 +466,10 @@ function analyzeFeedback(feedback) {
 
     return "Neutral";
 }
-    // ========================================
-// ASPECT-BASED SENTIMENT ANALYSIS
+
+
+// ========================================
+// 10. ASPECT-BASED SENTIMENT ANALYSIS
 // ========================================
 
 function analyzeAspects(feedback) {
@@ -497,8 +516,9 @@ function analyzeAspects(feedback) {
     return results;
 }
 
+
 // ========================================
-// 10. ANALYZE BUTTON
+// 11. ANALYZE BUTTON
 // ========================================
 
 function analyzeStudentFeedback() {
@@ -520,7 +540,6 @@ function analyzeStudentFeedback() {
     } else {
         result.innerText += "\nNo specific aspect detected.";
     }
-}
 }
 
 console.log("Campus Canteen AI loaded successfully!");
