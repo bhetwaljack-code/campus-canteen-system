@@ -1,6 +1,5 @@
 // 1. Training dataset
-const trainingData = [
-    { text: "delicious tasty amazing wonderful excellent fresh food", label: "Positive" },
+const trainingData = [{ text: "delicious tasty amazing wonderful excellent fresh superb outstanding fantastic awesome perfect brilliant satisfying delightful yummy food", label: "Positive" },
     { text: "momo is fresh and excellent", label: "Positive" },
     { text: "service is fast and friendly", label: "Positive" },
     { text: "staff is helpful and polite", label: "Positive" },
