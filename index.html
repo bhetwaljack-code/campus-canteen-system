@@ -449,6 +449,53 @@ function analyzeFeedback(feedback) {
 
     return "Neutral";
 }
+    // ========================================
+// ASPECT-BASED SENTIMENT ANALYSIS
+// ========================================
+
+function analyzeAspects(feedback) {
+    const aspects = {
+        "Food": ["food", "momo", "chowmein", "taste", "meal", "coffee", "flavor", "flavour"],
+        "Service": ["service", "staff", "waiter", "worker", "server"],
+        "Price": ["price", "cost", "expensive", "cheap", "affordable"],
+        "Hygiene": ["clean", "dirty", "hygiene", "hygienic", "sanitary"],
+        "Waiting Time": ["wait", "waiting", "slow", "quick", "fast", "delay"],
+        "Environment": ["canteen", "table", "seating", "environment", "atmosphere"]
+    };
+
+    const sentences = feedback.toLowerCase()
+        .split(/[.!?;,]|\bbut\b|\bhowever\b/)
+        .map(s => s.trim())
+        .filter(s => s.length > 0);
+
+    const results = [];
+
+    Object.keys(aspects).forEach(aspect => {
+        const relevantSentences = sentences.filter(sentence =>
+            aspects[aspect].some(word =>
+                new RegExp("\\b" + word + "\\b").test(sentence)
+            )
+        );
+
+        if (relevantSentences.length > 0) {
+            const sentiment = relevantSentences.map(classifyPart);
+
+            let result = "Neutral";
+
+            if (sentiment.includes("Positive") && sentiment.includes("Negative")) {
+                result = "Mixed";
+            } else if (sentiment.includes("Positive") || sentiment.includes("Mixed")) {
+                result = "Positive";
+            } else if (sentiment.includes("Negative")) {
+                result = "Negative";
+            }
+
+            results.push(aspect + ": " + result);
+        }
+    });
+
+    return results;
+}
 
 // ========================================
 // 10. ANALYZE BUTTON
